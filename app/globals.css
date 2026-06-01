@@ -255,3 +255,24 @@
   height: 0;
   pointer-events: none;
 }
+/* BLOG CONTENT VIEW */
+
+.prose-content ul {
+  list-style-type: disc !important;
+  padding-left: 1.5rem !important;
+}
+
+.prose-content ol {
+  list-style-type: decimal !important;
+  padding-left: 1.5rem !important;
+}
+
+.prose-content li {
+  color: #e4e4e7 !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.prose-content ul li::marker,
+.prose-content ol li::marker {
+  color: #ffffff !important;
+}

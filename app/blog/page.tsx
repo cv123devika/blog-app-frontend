@@ -113,18 +113,40 @@ export default function BlogsPage() {
   };
 
   const filteredBlogs = blogs
-    .filter((blog) => {
-      const matchesCategory = selectedCategory === "All" ? true : blog.category === selectedCategory;
-      const matchesSearch =
-        blog.title.toLowerCase().includes(search.toLowerCase()) ||
-        blog.description.toLowerCase().includes(search.toLowerCase());
-      return matchesCategory && matchesSearch;
-    })
-    .sort((a, b) => {
-      if (sortType === "popular") return (b.likes?.length || 0) - (a.likes?.length || 0);
-      if (sortType === "oldest") return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
-      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-    });
+  .filter((blog) => {
+
+    // CATEGORY FILTER
+    const matchesCategory =
+      selectedCategory === "All"
+        ? true
+        : blog.category === selectedCategory;
+
+    // SEARCH FILTER
+    const matchesSearch =
+      blog.title.toLowerCase().includes(search.toLowerCase()) ||
+      blog.description.toLowerCase().includes(search.toLowerCase()) ||
+      blog.author.toLowerCase().includes(search.toLowerCase());
+
+    return matchesCategory && matchesSearch;
+  })
+
+  .sort((a, b) => {
+    if (sortType === "popular") {
+      return (b.likes?.length || 0) - (a.likes?.length || 0);
+    }
+
+    if (sortType === "oldest") {
+      return (
+        new Date(a.createdAt).getTime() -
+        new Date(b.createdAt).getTime()
+      );
+    }
+
+    return (
+      new Date(b.createdAt).getTime() -
+      new Date(a.createdAt).getTime()
+    );
+  });
 
   return (
     <div className="min-h-screen bg-zinc-950 text-white">
@@ -197,7 +219,7 @@ export default function BlogsPage() {
                 My Blogs
               </Button>
             )}
-            {user && <Button onClick={() => router.push("/blog/create")} size="sm">+ Create</Button>}
+            {user && <Button onClick={() => router.push("/blog/create")} size="sm" className="bg-zinc-800 hover:bg-zinc-700">+ Create</Button>}
 
             {user ? (
               <Button onClick={logout} className="bg-red-600 hover:bg-red-700 text-sm">
@@ -293,9 +315,12 @@ export default function BlogsPage() {
                   {getReadingTime(blog.description.replace(/<[^>]*>/g, ""))}
                 </p>
 
-                <p className="text-zinc-400 mt-2 text-xs md:text-sm line-clamp-3">
-                  {blog.description.replace(/<[^>]*>/g, "")}
-                </p>
+                <div
+  className="text-zinc-400 mt-2 text-xs md:text-sm max-h-24 overflow-hidden"
+  dangerouslySetInnerHTML={{
+    __html: blog.description,
+  }}
+/>
 
                 <Separator className="my-4 bg-zinc-800" />
 
